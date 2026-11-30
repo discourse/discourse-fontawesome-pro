@@ -6,4 +6,12 @@
 
 sv:
   site_settings:
+    fontawesome_pro_icons_enabled: "Aktivera alternativa ikoner från FontAwesome Pro"
+    fontawesome_auth_token: "Pakettoken från ditt FontAwesome-konto. Discourse använder den för att hämta Pro-ikoner i bakgrunden."
     fa_icon_style: "Ersätter discourseikoner med en alternativ FontAwesome Pro"
+    fa_icon_family: "Välj den ikonfamilj från FontAwesome Pro som du vill använda"
+  dashboard:
+    problem:
+      fontawesome_pro_icons: "Font Awesome Pro-ikonerna kunde inte hämtas: %{error}. Kontrollera att {{setting:fontawesome_auth_token}} är korrekt. Ett nytt försök görs varje dag och när du sparar tokenen."
+      fontawesome_pro_icons_env_token: "Font Awesome Pro-ikonerna kunde inte hämtas: %{error}. Kontrollera att miljövariabeln DISCOURSE_FONTAWESOME_AUTH_TOKEN är korrekt. Discourse gör ett nytt försök varje dag."
+      fontawesome_auth_token_missing: "Ange {{setting:fontawesome_auth_token}} för att använda ikoner från Font Awesome Pro."
