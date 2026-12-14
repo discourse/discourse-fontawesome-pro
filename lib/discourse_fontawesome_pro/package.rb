@@ -61,13 +61,17 @@ module DiscourseFontawesomePro
         max_file_size: MAX_TARBALL_SIZE,
         tmp_file_name: "fontawesome-pro",
         follow_redirect: true,
-        read_timeout: 30,
         skip_rate_limit: true,
         extra_headers: authorization,
       ) || raise(Error, "The Font Awesome package couldn't be downloaded")
-    rescue OpenURI::HTTPError => e
-      raise if REJECTED_STATUSES.exclude?(e.io.status.first)
+    rescue StandardError => e
+      raise if REJECTED_STATUSES.exclude?(http_status(e))
       raise Error, TOKEN_REJECTED
+    end
+
+    # Core raises FinalDestination::HTTPError, older versions raise OpenURI::HTTPError.
+    def http_status(error)
+      error.respond_to?(:status) ? error.status.to_s : error.try(:io)&.status&.first
     end
 
     def verify!(tarball)
