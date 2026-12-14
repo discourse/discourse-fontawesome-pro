@@ -64,14 +64,18 @@ module DiscourseFontawesomePro
         skip_rate_limit: true,
         extra_headers: authorization,
       ) || raise(Error, "The Font Awesome package couldn't be downloaded")
-    rescue StandardError => e
+    rescue *http_errors => e
       raise if REJECTED_STATUSES.exclude?(http_status(e))
       raise Error, TOKEN_REJECTED
     end
 
     # Core raises FinalDestination::HTTPError, older versions raise OpenURI::HTTPError.
+    def http_errors
+      %w[FinalDestination::HTTPError OpenURI::HTTPError].filter_map(&:safe_constantize)
+    end
+
     def http_status(error)
-      error.respond_to?(:status) ? error.status.to_s : error.try(:io)&.status&.first
+      error.respond_to?(:status) ? error.status.to_s : error.io.status.first
     end
 
     def verify!(tarball)

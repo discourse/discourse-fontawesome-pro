@@ -115,6 +115,12 @@ RSpec.describe Jobs::DiscourseFontawesomePro::FetchIcons do
       )
     end
 
+    it "passes through errors that are not HTTP responses" do
+      FileHelper.stubs(:download).raises(Net::ReadTimeout.new(StringIO.new))
+
+      expect { described_class.new.execute({}) }.to raise_error(Net::ReadTimeout)
+    end
+
     context "when the pinned version is already stored" do
       before { DiscourseFontawesomePro::Icons.store!(version, "solid" => solid_sprite) }
 
