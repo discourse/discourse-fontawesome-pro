@@ -35,13 +35,9 @@ module DiscourseFontawesomePro
     def token_accepted?
       uri = URI(TARBALL_URL)
       response =
-        FinalDestination::HTTP.start(
-          uri.host,
-          uri.port,
-          use_ssl: true,
-          open_timeout: 10,
-          read_timeout: 10,
-        ) { |http| http.head(uri.request_uri, authorization) }
+        FinalDestination::HTTP.start(uri.host, uri.port, use_ssl: true) do |http|
+          http.head(uri.request_uri, authorization)
+        end
 
       return false if REJECTED_STATUSES.include?(response.code)
       return true if response.is_a?(Net::HTTPSuccess) || response.is_a?(Net::HTTPRedirection)
