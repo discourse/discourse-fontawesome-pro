@@ -7,5 +7,11 @@
 de:
   site_settings:
     fontawesome_pro_icons_enabled: "Aktiviere alternative Symbole von FontAwesome Pro"
+    fontawesome_auth_token: "Package-Token aus deinem FontAwesome-Konto. Discourse verwendet ihn, um die Pro-Symbole im Hintergrund herunterzuladen."
     fa_icon_style: "Ersetzt Discourse-Symbole durch einen alternativen „FontAwesome Pro“-Stil"
     fa_icon_family: "Wähle die gewünschte Stilfamilie der FontAwesome-Pro-Symbole aus."
+  dashboard:
+    problem:
+      fontawesome_pro_icons: "Font-Awesome-Pro-Symbole können nicht heruntergeladen werden: %{error}. Stelle sicher, dass die Einstellung {{setting:fontawesome_auth_token}} korrekt ist. Discourse prüft dies täglich erneut sowie beim Speichern des Tokens."
+      fontawesome_pro_icons_env_token: "Font-Awesome-Pro-Symbole können nicht heruntergeladen werden: %{error}. Stelle sicher, dass die Umgebungsvariable DISCOURSE_FONTAWESOME_AUTH_TOKEN korrekt ist. Discourse prüft dies täglich erneut."
+      fontawesome_auth_token_missing: "Gib in der Einstellung {{setting:fontawesome_auth_token}} ein Token ein, um Font-Awesome-Pro-Symbole zu verwenden."

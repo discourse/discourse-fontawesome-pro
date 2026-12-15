@@ -7,4 +7,11 @@
 ru:
   site_settings:
     fontawesome_pro_icons_enabled: "Включить альтернативные значки из FontAwesome Pro"
+    fontawesome_auth_token: "Package token из аккаунта FontAwesome. Discourse использует его для загрузки значков Pro в фоновом режиме."
     fa_icon_style: "Заменяет иконки Discourse альтернативным стилем FontAwesome Pro"
+    fa_icon_family: "Выберите семейство значков FontAwesome Pro, которое вы хотите использовать"
+  dashboard:
+    problem:
+      fontawesome_pro_icons: "Не удалось загрузить значки Font Awesome Pro: %{error}. Убедитесь, что параметр {{setting:fontawesome_auth_token}} указан правильно. Discourse повторяет проверку каждый день, а также при сохранении токена."
+      fontawesome_pro_icons_env_token: "Не удалось загрузить значки Font Awesome Pro: %{error}. Убедитесь, что переменная окружения DISCOURSE_FONTAWESOME_AUTH_TOKEN указана правильно. Discourse повторяет проверку каждый день."
+      fontawesome_auth_token_missing: "Чтобы использовать значки Font Awesome Pro, укажите значение параметра {{setting:fontawesome_auth_token}}."

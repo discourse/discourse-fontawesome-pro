@@ -7,5 +7,11 @@
 pt_BR:
   site_settings:
     fontawesome_pro_icons_enabled: "Habilitar ícones alternativos do FontAwesome Pro"
+    fontawesome_auth_token: "Package token da sua conta do FontAwesome. O Discourse o usa para baixar os ícones Pro em segundo plano."
     fa_icon_style: "Substitui os ícones do Discourse por um estilo alternativo do FontAwesome"
     fa_icon_family: "Selecione a família de ícones no estilo FontAwesome Pro que você deseja usar."
+  dashboard:
+    problem:
+      fontawesome_pro_icons: "Não é possível baixar os ícones do Font Awesome Pro: %{error}. Verifique se {{setting:fontawesome_auth_token}} está correto. O Discourse verifica novamente todos os dias e quando você salva o token."
+      fontawesome_pro_icons_env_token: "Não é possível baixar os ícones do Font Awesome Pro: %{error}. Verifique se a variável de ambiente DISCOURSE_FONTAWESOME_AUTH_TOKEN está correta. O Discourse verifica novamente todos os dias."
+      fontawesome_auth_token_missing: "Digite {{setting:fontawesome_auth_token}} para usar os ícones do Font Awesome Pro."
