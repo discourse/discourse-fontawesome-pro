@@ -65,7 +65,6 @@ module DiscourseFontawesomePro
       raise Error, TOKEN_REJECTED
     end
 
-    # Core raises FinalDestination::HTTPError, older versions raise OpenURI::HTTPError.
     def http_errors
       %w[FinalDestination::HTTPError OpenURI::HTTPError].filter_map(&:safe_constantize)
     end
