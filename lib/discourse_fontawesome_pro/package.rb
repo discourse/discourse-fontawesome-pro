@@ -35,13 +35,9 @@ module DiscourseFontawesomePro
     def token_accepted?
       uri = URI(TARBALL_URL)
       response =
-        FinalDestination::HTTP.start(
-          uri.host,
-          uri.port,
-          use_ssl: true,
-          open_timeout: 10,
-          read_timeout: 10,
-        ) { |http| http.head(uri.request_uri, authorization) }
+        FinalDestination::HTTP.start(uri.host, uri.port, use_ssl: true) do |http|
+          http.head(uri.request_uri, authorization)
+        end
 
       return false if REJECTED_STATUSES.include?(response.code)
       return true if response.is_a?(Net::HTTPSuccess) || response.is_a?(Net::HTTPRedirection)
@@ -61,13 +57,20 @@ module DiscourseFontawesomePro
         max_file_size: MAX_TARBALL_SIZE,
         tmp_file_name: "fontawesome-pro",
         follow_redirect: true,
-        read_timeout: 30,
         skip_rate_limit: true,
         extra_headers: authorization,
       ) || raise(Error, "The Font Awesome package couldn't be downloaded")
-    rescue OpenURI::HTTPError => e
-      raise if REJECTED_STATUSES.exclude?(e.io.status.first)
+    rescue *http_errors => e
+      raise if REJECTED_STATUSES.exclude?(http_status(e))
       raise Error, TOKEN_REJECTED
+    end
+
+    def http_errors
+      %w[FinalDestination::HTTPError OpenURI::HTTPError].filter_map(&:safe_constantize)
+    end
+
+    def http_status(error)
+      error.respond_to?(:status) ? error.status.to_s : error.io.status.first
     end
 
     def verify!(tarball)
